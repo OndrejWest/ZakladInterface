@@ -23,7 +23,7 @@ namespace ZakladInterface
 
         public MainWindow()
         {
-            InitializeComponent();
+            InitializeComponent(); 
 
             AktualizujStav();
         }
