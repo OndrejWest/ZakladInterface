@@ -21,10 +21,16 @@ namespace ZakladInterface
         Lampa lampa = new Lampa();
         Ventilator ventilator = new Ventilator();
         Projektor projektor = new Projektor();
+        List<IZarizeni> zarizeni = new List<IZarizeni>();
+        String[] stavZarizeni = new string[3];
 
         public MainWindow()
         {
             InitializeComponent(); 
+
+            zarizeni.Add(lampa);
+            zarizeni.Add(ventilator);
+            zarizeni.Add(projektor);
 
             AktualizujStav();
         }
@@ -33,6 +39,7 @@ namespace ZakladInterface
         private void BtnZapnout_Click(
             object sender, RoutedEventArgs e)
         {
+            /*
             if (cmbZarizeni.SelectedIndex == 0)
             {
                 lampa.Zapni();
@@ -45,6 +52,9 @@ namespace ZakladInterface
             {
                 projektor.Zapni();
             }
+            */
+
+            zarizeni[cmbZarizeni.SelectedIndex].Zapni();
 
             AktualizujStav();
         }
@@ -53,6 +63,7 @@ namespace ZakladInterface
         private void BtnVypnout_Click(
             object sender, RoutedEventArgs e)
         {
+            /*
             if (cmbZarizeni.SelectedIndex == 0)
             {
                 lampa.Vypni();
@@ -65,6 +76,9 @@ namespace ZakladInterface
             {
                 projektor.Vypni();
             }
+            */
+
+            zarizeni[cmbZarizeni.SelectedIndex].Vypni();
 
             AktualizujStav();
         }
@@ -83,6 +97,7 @@ namespace ZakladInterface
         // Zobrazení aktuálního stavu
         private void AktualizujStav()
         {
+            /*
             if (cmbZarizeni.SelectedIndex == 0)
             {
                 if (lampa.JeZapnuto)
@@ -104,11 +119,28 @@ namespace ZakladInterface
                 else
                     txtStav.Text = "Projektor je vypnutý.";
             }
+            */
 
+            if (zarizeni[cmbZarizeni.SelectedIndex].JeZapnuto)
+                txtStav.Text = $"{cmbZarizeni.Text} je zapnuté.";
+            else
+                txtStav.Text = $"{cmbZarizeni.Text} je vypnuté.";
+
+            /*
             string stavLampy;
             string stavVentilatoru;
             string stavProjektoru;
+            */
 
+            for (int i = 0; i < zarizeni.Count; i++)
+            {
+                if (zarizeni[i].JeZapnuto)
+                    stavZarizeni[i] = "Zapnuto";
+                else
+                    stavZarizeni[i] = "Vypnuto";
+            }
+
+            /*
             if (lampa.JeZapnuto)
                 stavLampy = "Zapnuto";
             else
@@ -123,12 +155,12 @@ namespace ZakladInterface
                 stavProjektoru = "Zapnuto";
             else
                 stavProjektoru = "Vypnuto";
-
+            */
 
             txtPrehled.Text =
-                $"Lampa: {stavLampy}\n" +
-                $"Ventilátor: {stavVentilatoru}\n" +
-                $"Projektor: {stavProjektoru}";
+                $"Lampa: {stavZarizeni[0]}\n" +
+                $"Ventilátor: {stavZarizeni[1]}\n" +
+                $"Projektor: {stavZarizeni[2]}";
         }
     }
 }
