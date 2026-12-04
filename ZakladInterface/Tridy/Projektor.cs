@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ZakladInterface.Tridy
 {
-    internal class StolniPocitac : IZarizeni
+    internal class Projektor : IZarizeni
     {
         public bool JeZapnuto { get; set; }
         public void Zapni()

@@ -20,7 +20,7 @@ namespace ZakladInterface
         // Vytvoření dvou samostatných zařízení
         Lampa lampa = new Lampa();
         Ventilator ventilator = new Ventilator();
-        StolniPocitac stolniPocitac = new StolniPocitac();
+        Projektor projektor = new Projektor();
 
         public MainWindow()
         {
@@ -43,7 +43,7 @@ namespace ZakladInterface
             }
             else if (cmbZarizeni.SelectedIndex == 2)
             {
-                stolniPocitac.Zapni();
+                projektor.Zapni();
             }
 
             AktualizujStav();
@@ -63,7 +63,7 @@ namespace ZakladInterface
             }
             else if (cmbZarizeni.SelectedIndex == 2)
             {
-                stolniPocitac.Vypni();
+                projektor.Vypni();
             }
 
             AktualizujStav();
@@ -99,15 +99,15 @@ namespace ZakladInterface
             }
             else if (cmbZarizeni.SelectedIndex == 2)
             {
-                if (stolniPocitac.JeZapnuto)
-                    txtStav.Text = "Stolní počítač je zapnutý.";
+                if (projektor.JeZapnuto)
+                    txtStav.Text = "Projektor je zapnutý.";
                 else
-                    txtStav.Text = "Stolní počítač je vypnutý.";
+                    txtStav.Text = "Projektor je vypnutý.";
             }
 
             string stavLampy;
             string stavVentilatoru;
-            string stavStolnihoPocitace;
+            string stavProjektoru;
 
             if (lampa.JeZapnuto)
                 stavLampy = "Zapnuto";
@@ -119,15 +119,16 @@ namespace ZakladInterface
             else
                 stavVentilatoru = "Vypnuto";
 
-            if (stolniPocitac.JeZapnuto)
-                stavStolnihoPocitace = "Zapnuto";
+            if (projektor.JeZapnuto)
+                stavProjektoru = "Zapnuto";
             else
-                stavStolnihoPocitace = "Vypnuto";
+                stavProjektoru = "Vypnuto";
+
 
             txtPrehled.Text =
                 $"Lampa: {stavLampy}\n" +
                 $"Ventilátor: {stavVentilatoru}\n" +
-                $"Stolní počítač: {stavStolnihoPocitace}";
+                $"Projektor: {stavProjektoru}";
         }
     }
 }
