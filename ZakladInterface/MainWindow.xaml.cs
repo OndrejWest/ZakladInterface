@@ -20,6 +20,7 @@ namespace ZakladInterface
         // Vytvoření dvou samostatných zařízení
         Lampa lampa = new Lampa();
         Ventilator ventilator = new Ventilator();
+        StolniPocitac stolniPocitac = new StolniPocitac();
 
         public MainWindow()
         {
@@ -40,6 +41,10 @@ namespace ZakladInterface
             {
                 ventilator.Zapni();
             }
+            else if (cmbZarizeni.SelectedIndex == 2)
+            {
+                stolniPocitac.Zapni();
+            }
 
             AktualizujStav();
         }
@@ -55,6 +60,10 @@ namespace ZakladInterface
             else if (cmbZarizeni.SelectedIndex == 1)
             {
                 ventilator.Vypni();
+            }
+            else if (cmbZarizeni.SelectedIndex == 2)
+            {
+                stolniPocitac.Vypni();
             }
 
             AktualizujStav();
@@ -88,9 +97,17 @@ namespace ZakladInterface
                 else
                     txtStav.Text = "Ventilátor je vypnutý.";
             }
+            else if (cmbZarizeni.SelectedIndex == 2)
+            {
+                if (stolniPocitac.JeZapnuto)
+                    txtStav.Text = "Stolní počítač je zapnutý.";
+                else
+                    txtStav.Text = "Stolní počítač je vypnutý.";
+            }
 
             string stavLampy;
             string stavVentilatoru;
+            string stavStolnihoPocitace;
 
             if (lampa.JeZapnuto)
                 stavLampy = "Zapnuto";
@@ -102,9 +119,15 @@ namespace ZakladInterface
             else
                 stavVentilatoru = "Vypnuto";
 
+            if (stolniPocitac.JeZapnuto)
+                stavStolnihoPocitace = "Zapnuto";
+            else
+                stavStolnihoPocitace = "Vypnuto";
+
             txtPrehled.Text =
                 $"Lampa: {stavLampy}\n" +
-                $"Ventilátor: {stavVentilatoru}";
+                $"Ventilátor: {stavVentilatoru}\n" +
+                $"Stolní počítač: {stavStolnihoPocitace}";
         }
     }
 }
